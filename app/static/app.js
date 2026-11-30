@@ -1541,7 +1541,7 @@ function renderPanelConfig() {
 // 8/12/21 need 16, 24 and 42 completed months of run-up. If the series were
 // cut hard, at "1Y" all three lines would have vanished -- which is exactly
 // what this chart is built for.
-const MONTHLY_MIN_BARS = 24;
+const MONTHLY_LEAD_BARS = 6;
 
 function monthlyZoom(data) {
   const months = data.monthly.dates;
@@ -1556,12 +1556,11 @@ function monthlyZoom(data) {
   let last = months.length - 1;
   while (last > first && months[last].slice(0, 7) > to) last -= 1;
 
-  // Below two years the ratio of EMA8 to EMA12 cannot be read off; the
-  // section is then padded backwards. Zooming out further is possible with
-  // the slider at any time.
-  if (last - first + 1 < MONTHLY_MIN_BARS) {
-    first = Math.max(0, last - (MONTHLY_MIN_BARS - 1));
-  }
+  // A fixed lead to the left keeps the ratio of EMA8 to EMA12 readable even
+  // for short periods, without collapsing 6M/1Y/2Y onto the same section
+  // (a fixed minimum width did exactly that). Zooming out further is
+  // possible with the slider at any time.
+  first = Math.max(0, first - MONTHLY_LEAD_BARS);
   return { start: first, end: last };
 }
 
