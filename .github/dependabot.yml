@@ -2,6 +2,7 @@ version: 2
 updates:
   - package-ecosystem: pip
     directory: /app
+    assignees: [robertbln]
     schedule:
       interval: weekly
     groups:
@@ -11,10 +12,12 @@ updates:
 
   - package-ecosystem: docker
     directory: /
+    assignees: [robertbln]
     schedule:
       interval: weekly
 
   - package-ecosystem: github-actions
     directory: /
+    assignees: [robertbln]
     schedule:
       interval: weekly
